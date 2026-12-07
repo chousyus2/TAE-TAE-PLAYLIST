@@ -710,6 +710,7 @@ function mkPal(hex){const A=hslOf(hex),s=A.s,q=(sa,l,a)=>`hsla(${Math.round(A.h)
   return{bg:hex,ink:q(Math.min(s,30),22),sub:q(Math.min(s,22),42),acc:hslHex(A.h,Math.max(s,35),A.l>50?Math.max(30,A.l-28):Math.min(78,A.l+28)),track:q(Math.min(s,30),22,.16),
     card:q(Math.min(s,30)*.5,98),cardT:q(Math.min(s,30)*.5,98,0),hole:q(Math.min(s,25),86),mg:'rgba(232,180,184,.55)'}}
 const decoPal=()=>S.paper==='solid'?mkPal(S.pcol):PAL[S.paper]||PAL.sage;
+const tint=(h,t,a=1)=>{const n=parseInt(h.slice(1),16),m=c=>Math.round(c+(255-c)*t);return`rgba(${m(n>>16&255)},${m(n>>8&255)},${m(n&255)},${a})`};
 const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16&255)+.587*(n>>8&255)+.114*(n&255))/255};
 function decoAcc(){if(S.layout==='deco'&&S.paper!=='img'&&!S.accM&&!S.cover){S.accent=decoPal().acc;$('#ac').value=S.accent}}
 function decoUI(){
@@ -725,15 +726,17 @@ function decoColors(){
     red=(A.h<22||A.h>332)&&A.s>18,
     nameCol=dark?'#e6e4e1':'#3e3c3a', /* 이름은 빨간 계열 대신 살짝 진한 무채색 */
     /* 포인트 색 그대로 쓰되, 배경에서 잘 보이게 밝기만 살짝 맞춰요 (소리 시각화 · 재생 버튼) */
-    AS=bgDark=>S.accM?S.accent:hslHex(A.h,A.s,bgDark?Math.max(A.l,62):Math.min(A.l,58)),HL=a=>S.accM?hexA(S.accent,.75):hexA(S.accent,a),onA=c=>lum(c)>.62?'#2a2824':'#ffffff';
-  if(!img){const P=decoPal(),dk=lum(S.paper==='solid'?S.pcol:'#ffffff')<.5,t=dk?theme(true):tl,nc=dk?'#e6e4e1':'#3e3c3a',sc=red?nc:t.artist;
-    const a=AS(dk),nt=dk?t.note:P.sub;
-    return{bg:P.bg,title:S.accM?S.accent:t.title,artist:sc,note:sc,star:S.accent,fill:nt,knob:nt,ctrl:a,icon:onA(a),wave:a,time:nt,track:dk?t.track:P.track,
-      card:P.card,cardT:P.cardT||P.card+'00',hole:P.hole,cInk:P.ink,cSub:P.sub,mg:P.mg,hl:HL(.38),rule:P.track}}
-  const q=(s,l,a)=>`hsla(${Math.round(A.h)},${Math.round(s)}%,${l}%,${a??1})`,cs=Math.min(A.s,45);
-  const a=AS(dark);
-  return{bg:q(cs,93),title:S.accM?S.accent:th.title,artist:red?nameCol:th.artist,note:red?nameCol:th.artist,star:S.accent,fill:th.note,knob:th.note,ctrl:a,icon:onA(a),wave:a,time:th.note,track:th.track,
-    card:q(cs*.6,98),cardT:q(cs*.6,98,0),hole:q(cs*.5,88),cInk:tl.lyric,cSub:tl.note,mg:hexA(S.accent,.35),hl:HL(.36),rule:q(cs*.6,40,.14)};
+    AS=bgDark=>S.accM?S.accent:hslHex(A.h,A.s,bgDark?Math.max(A.l,62):Math.min(A.l,58)),HL=()=>tint(S.accent,Math.max(0,Math.min(.45,.95-lum(S.accent))),.85), /* 형광펜: 포인트 색을 옅게 (이미 연한 색은 그대로) */
+    q=(sa,l,a)=>`hsla(${Math.round(A.h)},${Math.round(sa)}%,${l}%,${a??1})`,cs=Math.min(A.s,45),
+    onA=c=>lum(c)>.62?'#2a2824':'#ffffff';
+  if(!img){const P=decoPal(),dk=lum(S.paper==='solid'?S.pcol:'#ffffff')<.5,t=dk?theme(true):tl,
+      sc=red?(dk?'#e6e4e1':'#3e3c3a'):S.accM?tint(S.accent,Math.max(0,Math.min(.4,.9-lum(S.accent)))):t.artist,a=AS(dk);
+    /* 플레이바 · 가사는 다른 카드처럼 포인트 색 계열 톤으로 */
+    return{bg:P.bg,title:S.accM?S.accent:t.title,artist:sc,note:sc,star:S.accent,fill:t.artist,knob:t.artist,ctrl:a,icon:onA(a),wave:a,time:t.note,track:t.track,
+      card:P.card,cardT:P.cardT||P.card+'00',hole:P.hole,cInk:tl.lyric,cSub:tl.note,mg:P.mg,hl:HL(),rule:q(cs*.6,40,.16)}}
+  const a=AS(dark),sc=red?nameCol:S.accM?tint(S.accent,Math.max(0,Math.min(.4,.9-lum(S.accent)))):th.artist;
+  return{bg:q(cs,93),title:S.accM?S.accent:th.title,artist:sc,note:sc,star:S.accent,fill:th.artist,knob:th.artist,ctrl:a,icon:onA(a),wave:a,time:th.note,track:th.track,
+    card:q(cs*.6,98),cardT:q(cs*.6,98,0),hole:q(cs*.5,88),cInk:tl.lyric,cSub:tl.note,mg:hexA(S.accent,.35),hl:HL(),rule:q(cs*.6,40,.14)};
 }
 
 /* ---- 배경 ---- */
