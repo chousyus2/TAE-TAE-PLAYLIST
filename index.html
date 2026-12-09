@@ -150,6 +150,7 @@ section.rc::after{content:"";position:absolute;left:-1.5px;right:-1.5px;bottom:-
       <label>턴테이블 모양<select id="disc" data-k="disc"><option value="lp">LP 턴테이블</option><option value="photo">앨범 커버 원판</option></select></label>
       <label>분위기<select id="mood" data-k="mood"><option value="light">밝게</option><option value="dark">어둡게</option></select></label>
       <label>소리 시각화<select id="vis" data-k="vis"><option value="bars">막대</option><option value="wave">파동</option><option value="blocks">블록</option><option value="none">끄기</option></select></label>
+      <label>가사 표시<select data-k="lym"><option value="flow">다음 가사도 미리 보기</option><option value="one">현재 가사만</option></select></label>
     </div>
     <div class="myf">
       <p class="mfh">내 글꼴 추가</p>
@@ -297,7 +298,7 @@ section.rc::after{content:"";position:absolute;left:-1.5px;right:-1.5px;bottom:-
 <script>
 const $=s=>document.querySelector(s),cv=$('#c'),g=cv.getContext('2d'),W=1920,H=1080,au=$('#au');
 const F={pre:'"Pretendard","Noto Sans KR",sans-serif',nserif:'"Noto Serif KR",serif',ngo:'"Nanum Gothic",sans-serif',nmj:'"Nanum Myeongjo",serif',npen:'"Nanum Pen Script","Nanum Gothic",cursive',paper:'"Paperlogy","Noto Sans KR",sans-serif',play:'"Playfair Display","Noto Serif KR",serif'};
-const S={layout:'side',font:'pre',vis:'bars',mood:'light',accent:'#6f8fd8',radius:24,title:'',artist:'',note:'',cover:null,ly:[],bgm:'cover',c1:'#dfe6f3',c2:'#9fb3d9',gdir:'v',gsize:30,sb:'on',sbt:'02:23',sbb:'42%',gs:20,pair:'',anni:'',lfont:'same',disc:'lp',eng:'',engf:'mea',bz:110,bx:0,by:0,paper:'sage',ph:[null,null,null,null],bgimg:null,bgblur:12,bgbri:0,bgzoom:100,fx:'sparkle',fxs:70,fxc:'#9aa58a',pfr:'white',pfc:'#f3e6d6',pcol:'#dfe3ea'};
+const S={layout:'side',font:'pre',vis:'bars',mood:'light',accent:'#6f8fd8',radius:24,title:'',artist:'',note:'',cover:null,ly:[],bgm:'cover',c1:'#dfe6f3',c2:'#9fb3d9',gdir:'v',gsize:30,sb:'on',sbt:'02:23',sbb:'42%',gs:20,pair:'',anni:'',lfont:'same',disc:'lp',eng:'',engf:'mea',bz:110,bx:0,by:0,lym:'flow',paper:'sage',ph:[null,null,null,null],bgimg:null,bgblur:12,bgbri:0,bgzoom:100,fx:'sparkle',fxs:70,fxc:'#9aa58a',pfr:'white',pfc:'#f3e6d6',pcol:'#dfe3ea'};
 const TP={card:{layout:'side',font:'pre',vis:'none',mood:'light'},cine:{layout:'cine',font:'pre',vis:'none',mood:'dark'},deco:{layout:'deco',font:'play',vis:'bars',mood:'light'}};
 let ac,an,sg,rd,fq,td,pulse=0,ang=0,lastAngT=0,kS=1,ampS=7,recOn=false,busy=false,stopRec=null,cancelled=false,sync=null;
 const bc=document.createElement('canvas');bc.width=96;bc.height=54;
@@ -664,9 +665,14 @@ function draw(){
     const a=li>=0?1-Math.pow(1-Math.min(1,(cur-S.ly[li].t)/.32),3):1,
       L=n=>S.ly[n]?S.ly[n].x:'',
       tl=(x,y,z,al)=>{g.globalAlpha=Math.max(0,Math.min(1,al));FOV=lf();txt(x,W/2,y,z,600,th.lyric,'center',1500);FOV=null;g.globalAlpha=1};
-    if(a<1)tl(L(li-1),955-60*a,50,1-a);
-    tl(L(li),1015-60*a,32+18*a,.5+.5*a);
-    tl(L(li+1),1075-60*a,32,.5*a);
+    if(S.lym==='one'){ /* 현재 가사만: 앞 줄은 제자리에서 사라지고 새 줄이 살짝 올라오며 나타나요 */
+      if(a<1)tl(L(li-1),1015-24*a,50,1-a);
+      tl(L(li),1039-24*a,50,a);
+    }else{
+      if(a<1)tl(L(li-1),955-60*a,50,1-a);
+      tl(L(li),1015-60*a,32+18*a,.5+.5*a);
+      tl(L(li+1),1075-60*a,32,.5*a);
+    }
   }else{
     const th=theme(dark),hv=S.vis!=='none',dy=hv?-90:0,cx=1190,Wd=1300,pw=1120,py=690;
     vinyl(60,H/2,400,2); /* 좌측에 반만 보이는 LP, 커버는 가운데 라벨에만 */
@@ -683,11 +689,13 @@ function draw(){
       L=n=>S.ly[n]?S.ly[n].x:'',
       ts=(x,y,z,col,al)=>{g.globalAlpha=Math.max(0,Math.min(1,al));FOV=lf();txs(x,W/2,y,z,700,col,'center',1600);FOV=null;g.globalAlpha=1},
       mix=u=>`rgb(255,${Math.round(255-49*u)},${Math.round(255-191*u)})`;
-    if(a<1)ts(L(li-1),868-60*a,56,'#FFCE40',1-a);
+    const one=S.lym==='one';
+    if(a<1)ts(L(li-1),one?928-24*a:868-60*a,56,'#FFCE40',1-a);
     if(FX.sub){g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=16;g.shadowOffsetY=4}
-    ts(L(li),928-60*a,40+16*a,mix(a),FX.sub?.35+.65*a:1);
+    if(one)ts(L(li),952-24*a,56,mix(a),a); /* 현재 가사만 */
+    else ts(L(li),928-60*a,40+16*a,mix(a),FX.sub?.35+.65*a:1);
     g.shadowColor='transparent';g.shadowBlur=0;g.shadowOffsetY=0;
-    ts(L(li+1),988-60*a,40,'#fff',a);
+    if(!one)ts(L(li+1),988-60*a,40,'#fff',a);
     fxLeak(T);fxGlow();
     /* 상하단 검은 바 + 예고편 느낌의 페어명 / 날짜 */
     g.fillStyle='#000';g.fillRect(0,0,W,120);g.fillRect(0,H-120,W,120);
@@ -717,7 +725,7 @@ function decoUI(){
   const img=S.paper==='img';$('#dimg').hidden=!img;
   $('#mood').parentElement.hidden=!(S.layout==='side'||(S.layout==='deco'&&img));
   $('#pfcl').hidden=S.pfr!=='custom';$('#pcl').hidden=S.paper!=='solid';
-  $('[data-k=radius]').parentElement.hidden=S.layout==='deco';
+  $('[data-k=radius]').parentElement.hidden=S.layout==='deco';$('[data-k=lym]').parentElement.hidden=S.layout==='deco';
   $('#fxsl').hidden=S.fx==='none';$('#fxcl').hidden=!(S.fx==='halftone'||S.fx==='grid');
 }
 /* 화면 요소별 색: 세이지·로즈는 종이 팔레트 + 포인트 색, 내 이미지는 포인트 색 하나에서 전부 */
