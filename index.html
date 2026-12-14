@@ -1240,7 +1240,7 @@ function sgGlobe(cx,cy,r,rot,T){
     const a=T*o.sp+o.pr,sa=Math.sin(a);if((sa>=0)===front){g.fillStyle=front?'#fff':'rgba(255,255,255,.4)';g.beginPath();g.arc(Math.cos(a)*o.rx*r,sa*o.ry*r,o.pr,0,7);g.fill();}
     g.restore()};
   ORB.forEach(o=>orb(o,false));
-  g.save();g.fillStyle='rgba(8,8,11,.92)';g.beginPath();g.arc(cx,cy,r,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1.6;g.stroke();
+  g.save();g.beginPath();g.arc(cx,cy,r,0,7);g.strokeStyle='#fff';g.lineWidth=1.6;g.stroke(); /* 안쪽은 투명하게, 선만 */
   g.lineWidth=1;g.strokeStyle='rgba(255,255,255,.4)';
   for(let lo=-180;lo<180;lo+=15){const pts=[];for(let la=-90;la<=90;la+=6)pts.push(P(lo,la));path(pts,true)}
   for(let la=-75;la<=75;la+=15){const pts=[];for(let lo=-180;lo<=180;lo+=6)pts.push(P(lo,la));path(pts,true)}
