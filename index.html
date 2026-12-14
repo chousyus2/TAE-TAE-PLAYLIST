@@ -174,7 +174,8 @@ section.rc::after{content:"";position:absolute;left:-1.5px;right:-1.5px;bottom:-
       <label>커버 모서리<input type="range" min="0" max="120" value="24" data-k="radius"></label>
     </div>
     <div data-for="side sig">
-      <label>뒷배경<select id="bgm" data-k="bgm"><option value="cover">앨범 커버 블러</option><option value="solid">단색</option><option value="grad">그라데이션 (하프톤)</option></select></label>
+      <label>뒷배경<select id="bgm" data-k="bgm"><option value="cover">앨범 커버 블러</option><option value="solid">단색</option><option value="grad">그라데이션 (하프톤)</option><option value="img">내 이미지</option></select></label>
+      <label id="mybl" hidden>배경 이미지<input class="mybf" data-mode="bgm" type="file" accept="image/*"></label>
       <div id="cbp">
         <div class="row">
           <label>커버 블러 강도<input type="range" min="0" max="120" value="58" data-k="cblur"></label>
@@ -230,6 +231,8 @@ section.rc::after{content:"";position:absolute;left:-1.5px;right:-1.5px;bottom:-
         <label class="ck"><input type="checkbox" data-fx="vig" checked>가장자리 어둡게 (비네팅)</label>
       </div>
       <div class="row">
+        <label>뒷배경<select data-k="cbgm"><option value="cover">앨범 커버</option><option value="img">내 이미지</option></select></label>
+        <label id="mybl2" hidden>배경 이미지<input class="mybf" data-mode="cbgm" type="file" accept="image/*"></label>
         <label>배경 확대<input type="range" min="108" max="300" value="110" data-k="bz"></label>
         <label>배경 좌우<input type="range" min="-100" max="100" value="0" data-k="bx"></label>
         <label>배경 상하<input type="range" min="-100" max="100" value="0" data-k="by"></label>
@@ -303,7 +306,10 @@ section.rc::after{content:"";position:absolute;left:-1.5px;right:-1.5px;bottom:-
       <p class="hint" style="margin:0 0 10px">상태 목록 첫 줄에는 제목이, 지구본 아래에는 아티스트와 한 줄 문구가 들어가요. 커버 둘레의 링 문구도 제목·아티스트·한 줄 문구로 채워져요. 포인트 색은 진행 칸과 가사 글로우에 들어가요.</p>
     </div>
     <div data-for="lock">
-      <label>잠금화면 배경 이미지 (비우면 앨범 커버)<input id="lkf" type="file" accept="image/*"></label>
+      <div class="row">
+        <label>뒷배경<select data-k="lkbgm"><option value="cover">앨범 커버</option><option value="img">내 이미지</option></select></label>
+        <label id="mybl3" hidden>배경 이미지<input class="mybf" data-mode="lkbgm" type="file" accept="image/*"></label>
+      </div>
       <div class="row">
         <label>왼쪽 위 문구<input type="text" data-k="lkc" value="NOW PLAYING" maxlength="24"></label>
         <label>눈 내리는 효과<select data-k="lksn"><option value="on">켜기</option><option value="off">끄기</option></select></label>
@@ -371,7 +377,7 @@ section.rc::after{content:"";position:absolute;left:-1.5px;right:-1.5px;bottom:-
 <script>
 const $=s=>document.querySelector(s),cv=$('#c'),g=cv.getContext('2d'),W=1920,H=1080,au=$('#au');
 const F={pre:'"Pretendard","Noto Sans KR",sans-serif',nserif:'"Noto Serif KR",serif',ngo:'"Nanum Gothic",sans-serif',nmj:'"Nanum Myeongjo",serif',npen:'"Nanum Pen Script","Nanum Gothic",cursive',paper:'"Paperlogy","Noto Sans KR",sans-serif',play:'"Playfair Display","Noto Serif KR",serif'};
-const S={layout:'side',font:'pre',vis:'bars',mood:'light',accent:'#6f8fd8',radius:24,title:'',artist:'',note:'',cover:null,ly:[],bgm:'cover',c1:'#dfe6f3',c2:'#9fb3d9',gdir:'v',gsize:30,sb:'on',sbt:'02:23',sbb:'42%',gs:20,pair:'',anni:'',lfont:'same',disc:'lp',eng:'',engf:'mea',bz:110,bx:0,by:0,lym:'flow',cbl2:12,cdk:50,lkimg:null,lkbw:'off',lkblur:0,lkdark:25,lkx:0,lky:0,lkz:100,lkt:'2:23',lkd:'Sunday, 27 September',lkb:'81%',lkc:'NOW PLAYING',lkglow:'off',lksn:'on',tw:'auto',lw:'auto',sglg:'on',bgg:'off',bggc:'#7a8fd8',bggs:55,lpair:'off',subsz:62,cblur:58,sgp:'on',sgl:'ON AIR',sgr:'REO 47 MHz',sgn1:'',sgn2:'',cbx:0,cby:0,cbz:100,paper:'sage',ph:[null,null,null,null],bgimg:null,bgblur:12,bgbri:0,bgzoom:100,fx:'sparkle',fxs:70,fxc:'#9aa58a',pfr:'white',pfc:'#f3e6d6',pcol:'#dfe3ea'};
+const S={layout:'side',font:'pre',vis:'bars',mood:'light',accent:'#6f8fd8',radius:24,title:'',artist:'',note:'',cover:null,ly:[],bgm:'cover',c1:'#dfe6f3',c2:'#9fb3d9',gdir:'v',gsize:30,sb:'on',sbt:'02:23',sbb:'42%',gs:20,pair:'',anni:'',lfont:'same',disc:'lp',eng:'',engf:'mea',bz:110,bx:0,by:0,lym:'flow',myBg:null,cbgm:'cover',lkbgm:'cover',cbl2:12,cdk:50,lkimg:null,lkbw:'off',lkblur:0,lkdark:25,lkx:0,lky:0,lkz:100,lkt:'2:23',lkd:'Sunday, 27 September',lkb:'81%',lkc:'NOW PLAYING',lkglow:'off',lksn:'on',tw:'auto',lw:'auto',sglg:'on',bgg:'off',bggc:'#7a8fd8',bggs:55,lpair:'off',subsz:62,cblur:58,sgp:'on',sgl:'ON AIR',sgr:'REO 47 MHz',sgn1:'',sgn2:'',cbx:0,cby:0,cbz:100,paper:'sage',ph:[null,null,null,null],bgimg:null,bgblur:12,bgbri:0,bgzoom:100,fx:'sparkle',fxs:70,fxc:'#9aa58a',pfr:'white',pfc:'#f3e6d6',pcol:'#dfe3ea'};
 const TP={card:{layout:'side',font:'pre',vis:'none',mood:'light'},cine:{layout:'cine',font:'pre',vis:'none',mood:'dark'},deco:{layout:'deco',font:'play',vis:'bars',mood:'light'},sig:{layout:'sig',font:'pre',vis:'bars',mood:'dark'},lock:{layout:'lock',font:'pre',vis:'bars',mood:'dark'}};
 let ac,an,sg,rd,fq,td,pulse=0,ang=0,lastAngT=0,kS=1,ampS=7,recOn=false,busy=false,stopRec=null,cancelled=false,sync=null;
 const bc=document.createElement('canvas');bc.width=96;bc.height=54;
@@ -576,10 +582,14 @@ function lyAt(t){let l='';for(const o of S.ly){if(o.t<=t)l=o.x;else break}return
 
 /* 앨범 커버 확대 + 가우시안 블러 배경 (커버가 바뀔 때만 한 번 그려요) */
 const bgc=document.createElement('canvas');bgc.width=W;bgc.height=H;let bgk=null;
+/* 뒷배경 이미지: '내 이미지'를 고르고 올렸으면 그 이미지, 아니면 앨범 커버 (한 번 올리면 모든 카드에서 같이 써요) */
+function bgSrc(){const m=S.layout==='cine'?S.cbgm:S.layout==='lock'?S.lkbgm:S.bgm;return m==='img'&&S.myBg?S.myBg:S.cover}
+document.querySelectorAll('.mybf').forEach(e=>e.onchange=()=>{const f=e.files[0];if(!f)return;const im=new Image();
+  im.onload=()=>{S.myBg=im;const k=e.dataset.mode,sel=document.querySelector('[data-k='+k+']');S[k]='img';if(sel)sel.value='img';bgUI();decoUI()};im.src=URL.createObjectURL(f)});
 function coverBg(){
-  const kk=[S.cover.src,S.cblur,S.cbx,S.cby,S.cbz].join('|');if(bgk===kk)return;bgk=kk;
+  const kk=[bgSrc().src,S.cblur,S.cbx,S.cby,S.cbz].join('|');if(bgk===kk)return;bgk=kk;
   /* 원본 이미지 비율 그대로: 100%면 화면을 꽉 채우고, 좌우·상하 슬라이더로 원본의 어느 부분을 보일지 골라요 */
-  const im=S.cover,x=bgc.getContext('2d'),sc=Math.max(W/im.width,H/im.height)*S.cbz/100*(1+S.cblur/500),dw=im.width*sc,dh=im.height*sc,
+  const im=bgSrc(),x=bgc.getContext('2d'),sc=Math.max(W/im.width,H/im.height)*S.cbz/100*(1+S.cblur/500),dw=im.width*sc,dh=im.height*sc,
     ox=(W-dw)/2-S.cbx/100*Math.abs(dw-W)/2,oy=(H-dh)/2-S.cby/100*Math.abs(dh-H)/2;
   x.fillStyle='#000';x.fillRect(0,0,W,H);
   if('filter' in x){x.filter=`blur(${S.cblur}px)`;x.drawImage(im,ox,oy,dw,dh);x.filter='none'}
@@ -639,8 +649,8 @@ function layoutUI(){
 /* 시네마 배경: 커버를 살짝만 흐리게 (확대·좌우·상하 이동 가능) */
 const bgc2=document.createElement('canvas');bgc2.width=W;bgc2.height=H;let bgk2=null;
 function coverBg2(){
-  const k=S.cover.src+'|'+S.bz+'|'+S.bx+'|'+S.by+'|'+S.cbl2;if(bgk2===k)return;bgk2=k;
-  const im=S.cover,x=bgc2.getContext('2d'),r=Math.max(W/im.width,H/im.height)*S.bz/100,dw=im.width*r,dh=im.height*r,
+  const k=bgSrc().src+'|'+S.bz+'|'+S.bx+'|'+S.by+'|'+S.cbl2;if(bgk2===k)return;bgk2=k;
+  const im=bgSrc(),x=bgc2.getContext('2d'),r=Math.max(W/im.width,H/im.height)*S.bz/100,dw=im.width*r,dh=im.height*r,
     ox=(W-dw)/2+S.bx/100*(dw-W)/2,oy=(H-dh)/2+S.by/100*(dh-H)/2;
   x.fillStyle='#000';x.fillRect(0,0,W,H);
   if('filter' in x){x.filter=S.cbl2>0?`blur(${S.cbl2}px)`:'none';x.drawImage(im,ox,oy,dw,dh);x.filter='none'}
@@ -654,7 +664,7 @@ function grain(){
   gp=gp||g.createPattern(gn,'repeat');
   g.save();g.globalAlpha=.2;g.globalCompositeOperation='overlay';g.translate(-gx,-gy);g.fillStyle=gp;g.fillRect(0,0,W+256,H+256);g.restore();
 }
-function bgUI(){const m=S.bgm;$('#bgc').hidden=m==='cover';$('#cbp').hidden=m!=='cover';['l2','lg','ls','lp'].forEach(i=>$('#'+i).hidden=m!=='grad')}
+function bgUI(){const m=S.bgm;$('#bgc').hidden=m==='cover'||m==='img';$('#cbp').hidden=!(m==='cover'||m==='img');$('#mybl').hidden=m!=='img';['l2','lg','ls','lp'].forEach(i=>$('#'+i).hidden=m!=='grad')}
 /* 하프톤 그라데이션 (설정이 바뀔 때만 다시 그림) */
 const hc=document.createElement('canvas');hc.width=W;hc.height=H;let hk='';
 function halftone(){
@@ -767,9 +777,9 @@ function draw(){
 
   const pas=S.layout!=='cine'&&(S.mood==='blue'||S.mood==='cream'),pb=S.mood==='blue';
   const bgm=S.layout==='side'?S.bgm:'cover';
-  if(bgm==='solid'){g.fillStyle=S.c1;g.fillRect(0,0,W,H)}else if(bgm==='grad'){halftone();g.drawImage(hc,0,0)}else if(S.cover){if(S.layout==='cine'){coverBg2();cineBg(T,k)}else{coverBg();g.drawImage(bgc,0,0)}}
+  if(bgm==='solid'){g.fillStyle=S.c1;g.fillRect(0,0,W,H)}else if(bgm==='grad'){halftone();g.drawImage(hc,0,0)}else if(bgSrc()){if(S.layout==='cine'){coverBg2();cineBg(T,k)}else{coverBg();g.drawImage(bgc,0,0)}}
   else{const q=g.createLinearGradient(0,0,W,H);q.addColorStop(0,pas?(pb?'#dfe8f8':'#ffefc8'):S.accent);q.addColorStop(1,pas?(pb?'#f6f9ff':'#fffaf0'):(dark?'#0d0b1f':'#f4f1ff'));g.fillStyle=q;g.fillRect(0,0,W,H)}
-  if(bgm==='cover'){const cn=S.layout==='cine';g.fillStyle=pas?(pb?'rgba(208,223,248,.86)':'rgba(255,243,214,.86)'):cn?(dark?`rgba(8,6,20,${S.cdk/100})`:'rgba(255,255,255,.45)'):(dark?'rgba(8,6,20,.66)':'rgba(255,255,255,.62)');g.fillRect(0,0,W,H);const v=g.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,W*.62);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,dark?'rgba(0,0,0,.35)':'rgba(255,255,255,.3)');g.fillStyle=v;g.fillRect(0,0,W,H)}
+  if(bgm==='cover'||bgm==='img'){const cn=S.layout==='cine',mi=bgm==='img'&&S.myBg;g.fillStyle=pas?(pb?'rgba(208,223,248,.86)':'rgba(255,243,214,.86)'):cn?(dark?`rgba(8,6,20,${S.cdk/100})`:'rgba(255,255,255,.45)'):(dark?(mi?'rgba(8,6,20,.45)':'rgba(8,6,20,.66)'):(mi?'rgba(255,255,255,.4)':'rgba(255,255,255,.62)'));g.fillRect(0,0,W,H);const v=g.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,W*.62);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,dark?'rgba(0,0,0,.35)':'rgba(255,255,255,.3)');g.fillStyle=v;g.fillRect(0,0,W,H)}
 
   if(S.layout==='side')bgGrad();
   if(S.layout==='cine')fxGrade();
@@ -873,7 +883,7 @@ function decoUI(){
   $('#mood').parentElement.hidden=!(S.layout==='side'||(S.layout==='deco'&&img));
   $('#pfcl').hidden=S.pfr!=='custom';$('#pcl').hidden=S.paper!=='solid';
   $('[data-k=radius]').parentElement.hidden=S.layout==='deco'||S.layout==='sig'||S.layout==='lock';$('#disc').parentElement.hidden=S.layout==='sig'||S.layout==='lock';$('#vis').parentElement.hidden=S.layout==='sig';
-  $('[data-k=lym]').parentElement.hidden=S.layout==='deco'||S.lpair==='on';$('#ssl').hidden=$('#lph').hidden=S.lpair!=='on';$('#bggcl').hidden=$('#bggsl').hidden=S.bgg!=='on';
+  $('[data-k=lym]').parentElement.hidden=S.layout==='deco'||S.lpair==='on';$('#ssl').hidden=$('#lph').hidden=S.lpair!=='on';$('#bggcl').hidden=$('#bggsl').hidden=S.bgg!=='on';$('#mybl2').hidden=S.cbgm!=='img';$('#mybl3').hidden=S.lkbgm!=='img';
   $('#fxsl').hidden=S.fx==='none';$('#fxcl').hidden=!(S.fx==='halftone'||S.fx==='grid');
 }
 /* 화면 요소별 색: 세이지·로즈는 종이 팔레트 + 포인트 색, 내 이미지는 포인트 색 하나에서 전부 */
@@ -1138,7 +1148,7 @@ const MONO2='"Space Mono","Noto Sans KR",monospace';
 function sgBack(){
   if(S.bgm==='solid'){g.fillStyle=S.c1;g.fillRect(0,0,W,H)}
   else if(S.bgm==='grad'){halftone();g.drawImage(hc,0,0)}
-  else if(S.cover){coverBg();g.drawImage(bgc,0,0)}
+  else if(bgSrc()){coverBg();g.drawImage(bgc,0,0)}
   else{g.fillStyle='#0b0b0d';g.fillRect(0,0,W,H)}
   g.fillStyle='rgba(6,6,10,.62)';g.fillRect(0,0,W,H);bgGrad();
   const v=g.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,W*.65);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.55)');g.fillStyle=v;g.fillRect(0,0,W,H);
@@ -1349,7 +1359,7 @@ function sig(T,bars,bass,playing,cur,dur,dt){
 }
 
 /* ================= 잠금화면 레이아웃 (휴대폰 잠금화면 + 지금 재생 중 위젯) ================= */
-$('#lkf').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{S.lkimg=im};im.src=URL.createObjectURL(f)};
+
 /* 배경과 위젯 유리(더 흐린 배경)는 설정이 바뀔 때만 다시 그려요 */
 const lkc=document.createElement('canvas'),lkg=document.createElement('canvas');lkc.width=lkg.width=W;lkc.height=lkg.height=H;let lkk='';
 function lkDraw(cv2,im,blur,bw){
@@ -1360,7 +1370,7 @@ function lkDraw(cv2,im,blur,bw){
   else x.drawImage(im,ox,oy,dw,dh);
 }
 function lkBg(){
-  const im=S.lkimg||S.cover;if(!im){g.fillStyle='#1a1a1c';g.fillRect(0,0,W,H);return false}
+  const im=bgSrc();if(!im){g.fillStyle='#1a1a1c';g.fillRect(0,0,W,H);return false}
   const k=[im.src,S.lkblur,S.lkbw,S.lkx,S.lky,S.lkz].join('|');
   if(k!==lkk){lkk=k;lkDraw(lkc,im,+S.lkblur,S.lkbw==='on');lkDraw(lkg,im,Math.max(30,+S.lkblur+26),S.lkbw==='on')}
   g.drawImage(lkc,0,0);return true;
