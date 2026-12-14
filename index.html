@@ -307,6 +307,7 @@ section.rc::after{content:"";position:absolute;left:-1.5px;right:-1.5px;bottom:-
       <div class="row">
         <label>왼쪽 위 문구<input type="text" data-k="lkc" value="NOW PLAYING" maxlength="24"></label>
         <label>눈 내리는 효과<select data-k="lksn"><option value="on">켜기</option><option value="off">끄기</option></select></label>
+        <label>가사 글로우 (포인트 색)<select data-k="lkglow"><option value="off">끄기</option><option value="on">켜기</option></select></label>
         <label>배경 흐림<input type="range" min="0" max="40" value="0" data-k="lkblur"></label>
         <label>배경 어둡기<input type="range" min="0" max="85" value="25" data-k="lkdark"></label>
         <label>배경 확대<input type="range" min="100" max="300" value="100" data-k="lkz"></label>
@@ -316,7 +317,7 @@ section.rc::after{content:"";position:absolute;left:-1.5px;right:-1.5px;bottom:-
         <label>시간 (비우면 지금 시각)<input type="text" data-k="lkt" value="2:23" placeholder="예: 2:23" maxlength="8"></label>
         <label>날짜 (비우면 오늘)<input type="text" data-k="lkd" value="Sunday, 27 September" placeholder="예: Sunday, 27 September" maxlength="40"></label>
       </div>
-      <p class="hint" style="margin:0 0 10px">앨범 커버는 1번에서 넣은 이미지가 위젯에 들어가고, 뒷배경은 여기서 따로 고를 수 있어요. 포인트 색은 시간 아래 하트, 소리 시각화, 위젯 테두리를 도는 빛에 들어가요.</p>
+      <p class="hint" style="margin:0 0 10px">앨범 커버는 1번에서 넣은 이미지가 위젯에 들어가고, 뒷배경은 여기서 따로 고를 수 있어요. 포인트 색은 시간 아래 하트, 소리 시각화, 위젯 테두리를 도는 빛, 가사 글로우에 들어가요.</p>
     </div>
   </section>
 </div>
@@ -370,7 +371,7 @@ section.rc::after{content:"";position:absolute;left:-1.5px;right:-1.5px;bottom:-
 <script>
 const $=s=>document.querySelector(s),cv=$('#c'),g=cv.getContext('2d'),W=1920,H=1080,au=$('#au');
 const F={pre:'"Pretendard","Noto Sans KR",sans-serif',nserif:'"Noto Serif KR",serif',ngo:'"Nanum Gothic",sans-serif',nmj:'"Nanum Myeongjo",serif',npen:'"Nanum Pen Script","Nanum Gothic",cursive',paper:'"Paperlogy","Noto Sans KR",sans-serif',play:'"Playfair Display","Noto Serif KR",serif'};
-const S={layout:'side',font:'pre',vis:'bars',mood:'light',accent:'#6f8fd8',radius:24,title:'',artist:'',note:'',cover:null,ly:[],bgm:'cover',c1:'#dfe6f3',c2:'#9fb3d9',gdir:'v',gsize:30,sb:'on',sbt:'02:23',sbb:'42%',gs:20,pair:'',anni:'',lfont:'same',disc:'lp',eng:'',engf:'mea',bz:110,bx:0,by:0,lym:'flow',cbl2:12,cdk:50,lkimg:null,lkbw:'off',lkblur:0,lkdark:25,lkx:0,lky:0,lkz:100,lkt:'2:23',lkd:'Sunday, 27 September',lkb:'81%',lkc:'NOW PLAYING',lksn:'on',tw:'auto',lw:'auto',sglg:'on',bgg:'off',bggc:'#7a8fd8',bggs:55,lpair:'off',subsz:62,cblur:58,sgp:'on',sgl:'ON AIR',sgr:'REO 47 MHz',sgn1:'',sgn2:'',cbx:0,cby:0,cbz:100,paper:'sage',ph:[null,null,null,null],bgimg:null,bgblur:12,bgbri:0,bgzoom:100,fx:'sparkle',fxs:70,fxc:'#9aa58a',pfr:'white',pfc:'#f3e6d6',pcol:'#dfe3ea'};
+const S={layout:'side',font:'pre',vis:'bars',mood:'light',accent:'#6f8fd8',radius:24,title:'',artist:'',note:'',cover:null,ly:[],bgm:'cover',c1:'#dfe6f3',c2:'#9fb3d9',gdir:'v',gsize:30,sb:'on',sbt:'02:23',sbb:'42%',gs:20,pair:'',anni:'',lfont:'same',disc:'lp',eng:'',engf:'mea',bz:110,bx:0,by:0,lym:'flow',cbl2:12,cdk:50,lkimg:null,lkbw:'off',lkblur:0,lkdark:25,lkx:0,lky:0,lkz:100,lkt:'2:23',lkd:'Sunday, 27 September',lkb:'81%',lkc:'NOW PLAYING',lkglow:'off',lksn:'on',tw:'auto',lw:'auto',sglg:'on',bgg:'off',bggc:'#7a8fd8',bggs:55,lpair:'off',subsz:62,cblur:58,sgp:'on',sgl:'ON AIR',sgr:'REO 47 MHz',sgn1:'',sgn2:'',cbx:0,cby:0,cbz:100,paper:'sage',ph:[null,null,null,null],bgimg:null,bgblur:12,bgbri:0,bgzoom:100,fx:'sparkle',fxs:70,fxc:'#9aa58a',pfr:'white',pfc:'#f3e6d6',pcol:'#dfe3ea'};
 const TP={card:{layout:'side',font:'pre',vis:'none',mood:'light'},cine:{layout:'cine',font:'pre',vis:'none',mood:'dark'},deco:{layout:'deco',font:'play',vis:'bars',mood:'light'},sig:{layout:'sig',font:'pre',vis:'bars',mood:'dark'},lock:{layout:'lock',font:'pre',vis:'bars',mood:'dark'}};
 let ac,an,sg,rd,fq,td,pulse=0,ang=0,lastAngT=0,kS=1,ampS=7,recOn=false,busy=false,stopRec=null,cancelled=false,sync=null;
 const bc=document.createElement('canvas');bc.width=96;bc.height=54;
@@ -1396,7 +1397,10 @@ function lkLyrics(cx,y,cur){
   let li=-1;S.ly.forEach((o,n)=>{if(o.t<=cur)li=n});
   const a=li>=0?1-Math.pow(1-Math.min(1,(cur-S.ly[li].t)/.32),3):1,O=n=>S.ly[n]||{x:'',s:''},fam=F[lf()||S.font],
     ln=(s,yy,z,al,wt=600)=>{if(!s)return;g.globalAlpha=Math.max(0,Math.min(1,al));let zz=z;do{g.font=`${LWt(wt)} ${zz}px ${fam}`;zz-=2}while(g.measureText(s).width>1500&&zz>18);
-      g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';const D=4000;g.save();g.shadowOffsetX=D;g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=18;g.fillText(s,cx-D,yy);g.restore();g.fillText(s,cx,yy);g.globalAlpha=1},
+      g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
+      if(S.lkglow==='on'){const c=sgGlowImg(s);g.save();g.globalCompositeOperation='lighter';g.drawImage(c,cx-c.width/2,yy-c.height/2);g.restore()} /* 스페이스와 같은 가사 글로우 */
+      else{const D=4000;g.save();g.shadowOffsetX=D;g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=18;g.fillText(s,cx-D,yy);g.restore()}
+      g.fillText(s,cx,yy);g.globalAlpha=1},
     sz=40*S.subsz/100;
   if(S.lpair==='on'){
     if(a<1){ln(O(li-1).x,y-24*a,40,1-a);ln(O(li-1).s,y+50-24*a,sz,(1-a)*.75,500)}
